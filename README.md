@@ -1,70 +1,48 @@
 # font feels
 
-A beautifully minimal font pairing finder powered by AI. Describe a vibe or pick a mood, and get three curated Google Font pairings with live previews and one-click CSS imports.
+Describe a vibe, get three Google Font pairings with a live preview and a copy-ready `@import`.
 
-![Next.js](https://img.shields.io/badge/Next.js-16-black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4)
+![font feels showing two pairings for the vibe "retro"](./docs/screenshot.png)
 
-## How It Works
+The screenshot uses a sample reply so it can be captured without an API key. With a key, Claude writes the pairings.
 
-1. **Pick a vibe** from the preset moods (Elegant, Playful, Bold, Minimal, Retro, Futuristic) or type your own custom description
-2. **Claude analyzes your vibe** and suggests three Google Font pairings — each with a heading font and a body font
-3. **Preview live** — fonts load dynamically from Google Fonts and render in a realistic editorial layout
-4. **Copy the CSS @import** with one click and drop it into your project
+## What it does
 
-## Getting Started
+- Pick a mood (Elegant, Playful, Bold, Minimal, Retro, Futuristic) or type your own vibe
+- Claude suggests three pairings, each with a heading font, a body font and a one-line reason
+- Every pairing renders live in an editorial layout, with fonts loaded straight from Google Fonts
+- One click copies the CSS `@import`
 
-### Prerequisites
+## Run it
 
-- Node.js 20+
-- An [Anthropic API key](https://console.anthropic.com/)
-
-### Setup
+It needs a server for the Anthropic call, so there is no hosted demo. Your key stays on your machine.
 
 ```bash
-git clone https://github.com/NataliaMw/font-feels.git
-cd font-feels
 npm install
+cp .env.example .env.local
 ```
 
-Create a `.env` file in the project root:
-
-```
-ANTHROPIC_API_KEY=your_key_here
-```
-
-### Run
+Put your [Anthropic API key](https://console.anthropic.com/) in `.env.local`, then:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). Set `ANTHROPIC_MODEL` in `.env.local` to use a different Claude model than the default (`claude-sonnet-5-5`).
 
-## Tech Stack
-
-- **Next.js 16** — App Router with TypeScript
-- **Tailwind CSS 4** — Utility-first styling
-- **Anthropic Claude** — AI-powered font curation
-- **Google Fonts** — Dynamic font loading
-
-## Project Structure
-
+```bash
+npm test
+npm run lint
+npm run build
 ```
-src/
-├── app/
-│   ├── api/suggest/route.ts   # Claude API endpoint
-│   ├── globals.css             # Global styles
-│   ├── layout.tsx              # Root layout
-│   └── page.tsx                # Main page
-├── components/
-│   ├── FontCard.tsx            # Pairing card with preview + copy
-│   ├── FontPreview.tsx         # Live font rendering
-│   └── VibeSelector.tsx        # Mood grid + custom input
-└── lib/
-    └── types.ts                # TypeScript types
-```
+
+## How it works
+
+`src/app/api/suggest/route.ts` asks Claude for strict JSON. `src/lib/parse-pairings.ts` pulls the JSON out of the reply (code fences included) and rejects anything that is not three well-formed pairings, so a bad reply shows an error instead of a broken page.
+
+## What I would do next
+
+Check each suggested name against the real Google Fonts catalogue, because the model can invent a font that does not exist.
 
 ## License
 

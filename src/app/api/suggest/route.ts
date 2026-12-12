@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextRequest, NextResponse } from "next/server";
 import { FontPairing } from "@/lib/types";
+import { parsePairings } from "@/lib/parse-pairings";
 
 const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
@@ -18,7 +19,7 @@ export async function POST(request: NextRequest) {
     }
 
     const message = await anthropic.messages.create({
-      model: "claude-sonnet-4-20250514",
+      model: process.env.ANTHROPIC_MODEL ?? "claude-sonnet-5-5",
       max_tokens: 1024,
       messages: [
         {
@@ -56,9 +57,8 @@ Rules:
       );
     }
 
-    const parsed = JSON.parse(content.text);
-    const pairings: FontPairing[] = parsed.pairings.map(
-      (p: { heading: string; body: string; reasoning: string }) => ({
+    const pairings: FontPairing[] = parsePairings(content.text).map(
+      (p) => ({
         heading: p.heading,
         body: p.body,
         reasoning: p.reasoning,
