@@ -38,7 +38,7 @@ npm run build
 
 ## How it works
 
-`src/app/api/suggest/route.ts` asks Claude for strict JSON. `src/lib/parse-pairings.ts` pulls the JSON out of the reply (code fences included) and rejects anything that is not three well-formed pairings, so a bad reply shows an error instead of a broken page.
+`src/app/api/suggest/route.ts` asks Claude for strict JSON. `src/lib/parse-pairings.ts` pulls the JSON out of the reply (code fences included) and rejects anything that is not a non-empty list of well-formed pairings, so a bad reply shows an error instead of a broken page.
 
 ## What I would do next
 
